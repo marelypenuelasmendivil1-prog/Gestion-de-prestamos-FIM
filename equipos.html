@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Equipos - Sistema de Préstamos</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    background: #f4f6f9;
+}
+
+.header-top {
+    background: #ffffff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.sidebar {
+    background: #343a40;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #495057;
+}
+
+.sidebar i {
+    margin-right: 10px;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+.container-box {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.table thead {
+    background: #343a40;
+    color: white;
+}
+
+a i {
+    cursor: pointer;
+    margin: 0 5px;
+    font-size: 1.2rem;
+}
+
+.user-panel img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="d-flex">
+
+    <div class="sidebar flex-shrink-0">
+        <div class="p-3 text-center border-bottom">
+            <img src="iconogris.png" style="width:70px;">
+            <h6>Sistema de Préstamos</h6>
+            <small>Administrador</small>
+        </div>
+
+        <a href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="usuarioAdmin.html"><i class="bi bi-people-fill"></i> Usuarios</a>
+        <a href="equipos.html"><i class="bi bi-hdd-stack"></i> Equipos</a>
+        <a href="#"><i class="bi bi-box-arrow-in-down"></i> Préstamos</a>
+        <a href="#"><i class="bi bi-graph-up"></i> Reportes</a>
+        <a href="#"><i class="bi bi-exclamation-triangle"></i> Advertencias</a>
+    </div>
+
+    <div class="flex-grow-1">
+
+        <div class="header-top">
+            <div>
+                <h6 class="mb-0">Facultad de Ingeniería Mochis</h6>
+                <small>Universidad Autónoma de Sinaloa</small>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <img src="logo_fim.png" style="width:60px;">
+
+                <div class="d-flex align-items-center gap-2 user-panel">
+                    <img src="usuario.jpg">
+                    <div class="text-end">
+                        <div class="fw-bold">Administrador</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="fw-bold text-primary">
+                    <i class="bi bi-hdd-stack"></i> Gestión de Equipos
+                </h3>
+
+                <a href="registrar_equipo.html" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Nuevo Equipo
+                </a>
+            </div>
+
+            <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Buscar equipo..." onkeyup="filtrarEquipos()">
+            </div>
+
+            <div class="container-box">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>No. Serie</th>
+                                <th>RFID</th>
+                                <th>Estado</th>
+                                <th>Ubicación</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaEquipos">
+
+                            <tr>
+                                <td>Laptop HP</td>
+                                <td>Cómputo</td>
+                                <td>HP-12345</td>
+                                <td>RFID-001</td>
+                                <td><span class="badge bg-success">Disponible</span></td>
+                                <td>Lab Software</td>
+                                     <td class="text-center">
+
+    <a href="detalle_equipo.html?id=1" data-bs-toggle="tooltip" title="Ver información completa del equipo">
+        <i class="bi bi-eye text-info"></i>
+    </a>
+
+    <a href="editar_equipo.html?id=1" data-bs-toggle="tooltip" title="Editar información del equipo">
+        <i class="bi bi-pencil-square text-warning"></i>
+    </a>
+
+    <a href="#" onclick="confirmarEliminacion('Laptop HP')" data-bs-toggle="tooltip" title="Eliminar equipo del sistema">
+        <i class="bi bi-trash text-danger"></i>
+    </a>
+
+</td>
+                            </tr>
+
+                            <tr>
+                                <td>Estación Total</td>
+                                <td>Geodesia</td>
+                                <td>ET-99887</td>
+                                <td>RFID-002</td>
+                                <td><span class="badge bg-danger">Prestado</span></td>
+                                <td>Lab Geodesia</td>
+                                    <td class="text-center">
+
+    <a href="detalle_equipo.html?id=1" data-bs-toggle="tooltip" title="Ver información completa del equipo">
+        <i class="bi bi-eye text-info"></i>
+    </a>
+
+    <a href="editar_equipo.html?id=1" data-bs-toggle="tooltip" title="Editar información del equipo">
+        <i class="bi bi-pencil-square text-warning"></i>
+    </a>
+
+    <a href="#" onclick="confirmarEliminacion('Laptop HP')" data-bs-toggle="tooltip" title="Eliminar equipo del sistema">
+        <i class="bi bi-trash text-danger"></i>
+    </a>
+
+</td>
+                            </tr>
+
+                            <tr>
+                                <td>Servidor Dell</td>
+                                <td>Redes</td>
+                                <td>SRV-44556</td>
+                                <td>RFID-003</td>
+                                <td><span class="badge bg-warning text-dark">Mantenimiento</span></td>
+                                <td>Centro de Datos</td>
+                               <td class="text-center">
+
+    <a href="detalle_equipo.html?id=1" data-bs-toggle="tooltip" title="Ver información completa del equipo">
+        <i class="bi bi-eye text-info"></i>
+    </a>
+
+    <a href="editar_equipo.html?id=1" data-bs-toggle="tooltip" title="Editar información del equipo">
+        <i class="bi bi-pencil-square text-warning"></i>
+    </a>
+
+    <a href="#" onclick="confirmarEliminacion('Laptop HP')" data-bs-toggle="tooltip" title="Eliminar equipo del sistema">
+        <i class="bi bi-trash text-danger"></i>
+    </a>
+
+</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function confirmarEliminacion(nombre) {
+    if (confirm("¿Eliminar el equipo: " + nombre + "?")) {
+        alert("Equipo eliminado");
+    }
+}
+
+function filtrarEquipos() {
+    let input = document.querySelector("input").value.toLowerCase();
+    let filas = document.querySelectorAll("#tablaEquipos tr");
+
+    filas.forEach(fila => {
+        let texto = fila.innerText.toLowerCase();
+        fila.style.display = texto.includes(input) ? "" : "none";
+    });
+}
+const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+const tooltipList = [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el))
+</script>
+
+</body>
+</html>

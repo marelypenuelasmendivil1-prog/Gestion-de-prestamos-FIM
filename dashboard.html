@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Sistema de Préstamos FIM</title>
+
+<!--Bcss-->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- BIcons-->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+.header-top {
+    background: #ffffff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.header-top img {
+    width: 60px;
+}
+
+.dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-title img {
+    width: 50px;
+}
+
+.card-dashboard {
+    border-radius: 12px;
+    text-align: center;
+    padding: 20px;
+}
+
+.card-dashboard .card-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.card-dashboard i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.sidebar {
+    background: #343a40;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.sidebar a:hover {
+    background: #495057;
+    text-decoration: none;
+}
+
+.sidebar i {
+    margin-right: 10px;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+.alert-custom {
+    border-radius: 10px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="d-flex">
+
+    <div class="sidebar flex-shrink-0">
+        <div class="p-3 text-center border-bottom">
+            <img src="iconogris.png" alt="Logo App" class="img-fluid mb-2" style="width:70px;">
+            <h6>Sistema de Préstamos</h6>
+              <small>Administrador</small>
+
+        </div>
+     <a href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="usuarioAdmin.html"><i class="bi bi-people-fill"></i> Usuarios</a>
+        <a href="equipo"><i class="bi bi-hdd-stack"></i> Equipos</a>
+        <a href="#"><i class="bi bi-box-arrow-in-down"></i> Préstamos</a>
+        <a href="#"><i class="bi bi-graph-up"></i> Reportes</a>
+        <a href="#"><i class="bi bi-exclamation-triangle"></i> Advertencias</a>
+    </div>
+
+    <div class="flex-grow-1">
+
+        <div class="header-top">
+            <div>
+                <h6 class="mb-0">Facultad de Ingeniería Mochis</h6>
+                <small>Universidad Autónoma de Sinaloa</small>
+            </div>
+            <img src="logo_fim.png" alt="Logo FIM">
+        </div>
+
+        <div class="main-content">
+
+            
+            <div class="dashboard-title">
+                <img src="icono.png" alt="Logo App">
+                <h3 class="text-primary fw-bold mb-0">Sistema de Préstamos</h3>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow card-dashboard">
+                        <i class="bi bi-archive-fill text-primary"></i>
+                        <p class="card-text">120</p>
+                        <p class="text-muted">Total de equipos</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow card-dashboard">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <p class="card-text">80</p>
+                        <p class="text-muted">Equipos disponibles</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow card-dashboard">
+                        <i class="bi bi-x-circle-fill text-warning"></i>
+                        <p class="card-text">35</p>
+                        <p class="text-muted">Equipos prestados</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow card-dashboard">
+                        <i class="bi bi-clock-fill text-danger"></i>
+                        <p class="card-text">5</p>
+                        <p class="text-muted">Solicitudes pendientes</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="alert alert-warning alert-custom" role="alert">
+                    ⚠️ 3 equipos están próximos a vencer su fecha de préstamo.
+                </div>
+                <div class="alert alert-info alert-custom" role="alert">
+                    ℹ️ Nueva actualización del sistema disponible.
+                </div>
+            </div>
+
+            <h5 class="mb-3">Accesos rápidos</h5>
+            <div class="row g-3 quick-access">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow text-center p-3">
+                        <i class="bi bi-people-fill fs-2 mb-2"></i>
+                        <h6>Usuarios</h6>
+                        <p class="text-muted small">Administrar cuentas</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow text-center p-3">
+                        <i class="bi bi-hdd-stack fs-2 mb-2"></i>
+                        <h6>Equipos</h6>
+                        <p class="text-muted small">Gestionar inventario</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow text-center p-3">
+                        <i class="bi bi-box-arrow-in-down fs-2 mb-2"></i>
+                        <h6>Préstamos</h6>
+                        <p class="text-muted small">Ver y procesar préstamos</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow text-center p-3">
+                        <i class="bi bi-graph-up fs-2 mb-2"></i>
+                        <h6>Reportes</h6>
+                        <p class="text-muted small">Generar estadísticas</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detalle del Equipo - Sistema de Préstamos</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body { background: #f4f6f9; }
+
+.header-top {
+    background: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.sidebar {
+    background: #343a40;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.sidebar a {
+    display: flex;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar a:hover { background: #495057; }
+
+.main-content { padding: 20px; }
+
+.container-box {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.timeline {
+    border-left: 3px solid #0d6efd;
+    padding-left: 20px;
+}
+
+.timeline-item {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    background: #0d6efd;
+    border-radius: 50%;
+}
+</style>
+</head>
+
+<body onload="cargarDetalle()">
+
+<div class="d-flex">
+
+    <div class="sidebar">
+        <div class="p-3 text-center border-bottom">
+            <img src="iconogris.png" style="width:70px;">
+            <h6>Sistema de Préstamos</h6>
+        </div>
+ <a href="dashboard.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="usuarioAdmin.html"><i class="bi bi-people-fill"></i> Usuarios</a>
+        <a href="equipo.html"><i class="bi bi-hdd-stack"></i> Equipos</a>
+        <a href="#"><i class="bi bi-box-arrow-in-down"></i> Préstamos</a>
+        <a href="#"><i class="bi bi-graph-up"></i> Reportes</a>
+        <a href="#"><i class="bi bi-exclamation-triangle"></i> Advertencias</a>
+    </div>
+
+    <div class="flex-grow-1">
+
+        <div class="header-top">
+            <div>
+                <h6>Facultad de Ingeniería Mochis</h6>
+                <small>UAS</small>
+            </div>
+
+            <img src="logo_fim.png" style="width:60px;">
+        </div>
+
+        <div class="main-content">
+
+            <a href="equipos.html" class="btn btn-secondary mb-3">
+                <i class="bi bi-arrow-left"></i> Regresar
+            </a>
+
+            <div class="container-box">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h3 id="nombreEquipo" class="fw-bold text-primary"></h3>
+                        <span id="estadoEquipo" class="badge"></span>
+                    </div>
+
+                    <div>
+                        <a href="editar_equipo.html" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Editar
+                        </a>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+
+                    <div class="col-md-4">
+                        <strong>Categoría:</strong>
+                        <div id="categoria"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>No. Serie:</strong>
+                        <div id="serie"></div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <strong>RFID:</strong>
+                        <div id="rfid"></div>
+                    </div>
+
+                    <div class="col-md-4 mt-3">
+                        <strong>Ubicación:</strong>
+                        <div id="ubicacion"></div>
+                    </div>
+
+                    <div class="col-md-4 mt-3">
+                        <strong>Tipo de uso:</strong>
+                        <div id="tipoUso"></div>
+                    </div>
+
+                    <div class="col-md-4 mt-3">
+                        <strong>Asignación:</strong>
+                        <div id="carrera"></div>
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+                    <strong>Descripción:</strong>
+                    <p id="descripcion"></p>
+                </div>
+
+                <div class="mb-4 d-flex gap-2">
+                    <button class="btn btn-success" onclick="prestar()">
+                        <i class="bi bi-box-arrow-up"></i> Prestar
+                    </button>
+
+                    <button class="btn btn-danger" onclick="marcarMantenimiento()">
+                        <i class="bi bi-tools"></i> Mantenimiento
+                    </button>
+
+                    <button class="btn btn-secondary" onclick="devolver()">
+                        <i class="bi bi-box-arrow-in-down"></i> Devolver
+                    </button>
+                </div>
+
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-clock-history"></i> Historial de préstamos
+                </h5>
+
+                <div class="timeline" id="historial"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+function cargarDetalle() {
+
+    let equipo = {
+        nombre: "Laptop HP",
+        categoria: "Cómputo",
+        serie: "HP-12345",
+        rfid: "RFID-001",
+        ubicacion: "Lab Software",
+        compartido: false,
+        carrera: "Ingeniería de Software",
+        estado: "Disponible",
+        descripcion: "Equipo utilizado para prácticas de programación",
+        historial: [
+            {usuario:"Juan Pérez", fecha:"10/03/2026", accion:"Prestado"},
+            {usuario:"Juan Pérez", fecha:"12/03/2026", accion:"Devuelto"},
+            {usuario:"Ana López", fecha:"14/03/2026", accion:"Prestado"}
+        ]
+    };
+
+    document.getElementById("nombreEquipo").innerText = equipo.nombre;
+    document.getElementById("categoria").innerText = equipo.categoria;
+    document.getElementById("serie").innerText = equipo.serie;
+    document.getElementById("rfid").innerText = equipo.rfid;
+    document.getElementById("ubicacion").innerText = equipo.ubicacion;
+    document.getElementById("descripcion").innerText = equipo.descripcion;
+
+    document.getElementById("tipoUso").innerText = equipo.compartido ? "Compartido (FIM)" : "Asignado";
+    document.getElementById("carrera").innerText = equipo.compartido ? "Todas las carreras" : equipo.carrera;
+
+    let badge = document.getElementById("estadoEquipo");
+    badge.innerText = equipo.estado;
+
+    if(equipo.estado === "Disponible") badge.className = "badge bg-success";
+    if(equipo.estado === "Prestado") badge.className = "badge bg-danger";
+    if(equipo.estado === "Mantenimiento") badge.className = "badge bg-warning text-dark";
+
+    let historialHTML = "";
+    equipo.historial.forEach(h => {
+        historialHTML += `
+            <div class="timeline-item">
+                <strong>${h.usuario}</strong> - ${h.accion}
+                <div><small>${h.fecha}</small></div>
+            </div>
+        `;
+    });
+
+    document.getElementById("historial").innerHTML = historialHTML;
+}
+
+function prestar(){
+    alert("Equipo prestado");
+}
+
+function devolver(){
+    alert("Equipo devuelto");
+}
+
+function marcarMantenimiento(){
+    alert("Equipo en mantenimiento");
+}
+</script>
+
+</body>
+</html>

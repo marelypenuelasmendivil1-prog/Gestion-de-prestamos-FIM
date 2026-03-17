@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Usuario - Sistema de Préstamos FIM</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+.header-top {
+    background: #ffffff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.header-top img {
+    width: 60px;
+}
+
+.dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-title img {
+    width: 50px;
+}
+
+.card-dashboard {
+    border-radius: 12px;
+    text-align: center;
+    padding: 20px;
+}
+
+.card-dashboard .card-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.card-dashboard i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.sidebar {
+    background: #343a40;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.sidebar a:hover {
+    background: #495057;
+    text-decoration: none;
+}
+
+.sidebar i {
+    margin-right: 10px;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+.alert-custom {
+    border-radius: 10px;
+}
+
+.user-panel img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+</style>
+</head>
+<body>
+
+<div class="d-flex">
+
+    <div class="sidebar flex-shrink-0">
+        <div class="p-3 text-center border-bottom">
+            <img src="iconogris.png" alt="Logo App" class="img-fluid mb-2" style="width:70px;">
+            <h6>Sistema de Préstamos</h6>
+            <small>Alumno</small>
+
+        </div>
+        <a href="#"><i class="bi bi-box-arrow-in-down"></i> Mis préstamos</a>
+        <a href="#"><i class="bi bi-plus-circle"></i> Solicitar préstamo</a>
+        <a href="#"><i class="bi bi-clock-history"></i> Historial de préstamos</a>
+        <a href="#"><i class="bi bi-person-circle"></i> Perfil</a>
+    </div>
+
+    <div class="flex-grow-1">
+
+        <div class="header-top">
+            <div>
+                <h6 class="mb-0">Facultad de Ingeniería Mochis</h6>
+                <small>Universidad Autónoma de Sinaloa</small>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <img src="logo_fim.png" alt="Logo FIM">
+                
+                <div class="d-flex align-items-center gap-2 user-panel">
+                    
+                    <div class="text-end">
+                        <div class="fw-bold">Juan Pérez</div>
+                        <small>1234567</small>
+                    </div>
+                    <img src="usuario.jpg" alt="Foto Usuario">
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+
+            <div class="dashboard-title">
+                <img src="icono.png" alt="Logo App">
+                <h3 class="text-primary fw-bold mb-0">Mi Panel de Préstamos</h3>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="card shadow card-dashboard">
+                        <i class="bi bi-box-arrow-in-down text-primary"></i>
+                        <p class="card-text">3</p>
+                        <p class="text-muted">Préstamos activos</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card shadow card-dashboard">
+                        <i class="bi bi-clock-fill text-warning"></i>
+                        <p class="card-text">1</p>
+                        <p class="text-muted">Solicitudes pendientes</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="card shadow card-dashboard">
+                        <i class="bi bi-exclamation-circle-fill text-danger"></i>
+                        <p class="card-text">0</p>
+                        <p class="text-muted">Alertas personales</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="alert alert-warning alert-custom" role="alert">
+                    ⚠️ Uno de tus préstamos vence en 20 minutos.
+                </div>
+                <div class="alert alert-info alert-custom" role="alert">
+                    ℹ️ Nuevo equipo disponible para préstamo.
+                </div>
+                <div class="alert alert-danger alert-custom" role="alert">
+                    ❌ Tienes 1 sanción pendiente por retraso en la devolución de un equipo.
+                </div>
+            </div>
+
+            <h5 class="mb-3">Accesos rápidos</h5>
+            <div class="row g-3 quick-access">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow text-center p-3">
+                        <i class="bi bi-box-arrow-in-down fs-2 mb-2"></i>
+                        <h6>Mis préstamos</h6>
+                        <p class="text-muted small">Ver préstamos activos</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow text-center p-3">
+                        <i class="bi bi-plus-circle fs-2 mb-2"></i>
+                        <h6>Solicitar préstamo</h6>
+                        <p class="text-muted small">Hacer nueva solicitud</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow text-center p-3">
+                        <i class="bi bi-clock-history fs-2 mb-2"></i>
+                        <h6>Historial</h6>
+                        <p class="text-muted small">Revisar préstamos pasados</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow text-center p-3">
+                        <i class="bi bi-person-circle fs-2 mb-2"></i>
+                        <h6>Perfil</h6>
+                        <p class="text-muted small">Ver información personal</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
